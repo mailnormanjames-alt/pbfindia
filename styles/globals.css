@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+:root {
+  --charcoal: #1a1a18;
+  --charcoal-mid: #242420;
+  --charcoal-light: #2e2e2a;
+  --sand: #f2ebe0;
+  --sand-mid: #e8dfd0;
+  --gold: #c9a84c;
+  --gold-warm: #e8c97a;
+  --gold-dim: rgba(201, 168, 76, 0.12);
+  --text-dim: rgba(242, 235, 224, 0.55);
+  --text-faint: rgba(242, 235, 224, 0.3);
+
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-dm: 'DM Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-dm);
+  background: var(--charcoal);
+  color: var(--sand);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Typography Utilities ─── */
+.font-serif { font-family: var(--font-playfair); }
+.font-sans  { font-family: var(--font-dm); }
+
+.text-gold  { color: var(--gold); }
+.text-gold-warm { color: var(--gold-warm); }
+.text-sand  { color: var(--sand); }
+.text-dim   { color: var(--text-dim); }
+.text-faint { color: var(--text-faint); }
+
+/* ─── Section Label ─── */
+.section-label {
+  font-family: var(--font-dm);
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ─── Section Title ─── */
+.section-title {
+  font-family: var(--font-playfair);
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--sand);
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold-warm);
+}
+
+/* ─── Buttons ─── */
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--charcoal);
+  padding: 16px 40px;
+  font-family: var(--font-dm);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s;
+  cursor: pointer;
+  border: none;
+}
+.btn-gold:hover { background: var(--gold-warm); }
+
+.btn-ghost-gold {
+  display: inline-block;
+  border: 1px solid rgba(201,168,76,0.5);
+  color: var(--gold);
+  padding: 14px 36px;
+  font-family: var(--font-dm);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  background: transparent;
+}
+.btn-ghost-gold:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+  border-color: var(--gold);
+}
+
+.btn-text-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-family: var(--font-dm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.btn-text-arrow:hover { color: var(--gold); }
+.btn-text-arrow::after { content: '→'; }
+
+/* ─── Dividers ─── */
+.gold-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+/* ─── Ticker animation ─── */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-inner {
+  animation: ticker 30s linear infinite;
+}
+
+/* ─── Fade in animation ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+/* ─── Card hover border ─── */
+.card-hover-border {
+  position: relative;
+  overflow: hidden;
+}
+.card-hover-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.card-hover-border:hover::after { width: 100%; }
+
+/* ─── Page hero vertical line ─── */
+.hero-vert-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  opacity: 0.5;
+  margin-bottom: 40px;
+}
+
+/* ─── Link hover utilities ─── */
+.footer-link {
+  color: rgba(242,235,224,0.35);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 300;
+  margin-bottom: 10px;
+  display: block;
+  transition: color 0.3s;
+  font-family: var(--font-dm);
+}
+.footer-link:hover { color: var(--gold); }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.5); }
